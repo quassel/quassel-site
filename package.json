@@ -12,9 +12,9 @@
     "format": "prettier --write \"src/content/**/*.md\" README.md"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.12",
-    "@astrojs/sitemap": "^3.3.1",
-    "astro": "^5.7.10"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "pagefind": "^1.6.0",
