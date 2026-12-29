@@ -1,6 +1,6 @@
 # Quassel IRC Website (`quassel-site`)
 
-Sources for the static [Quassel IRC](https://quassel-irc.org) website, built with [Astro](https://astro.build/) and deployed automatically via GitHub Pages (currently staged at [https://quassel-irc.net](https://quassel-irc.net)).
+Sources for the static [Quassel IRC](https://quassel-irc.org) website, built with [Astro](https://astro.build/) and deployed automatically via GitHub Pages.
 
 ## Local Development
 
@@ -47,4 +47,4 @@ npm run format   # Rewraps and formats Markdown content files with Prettier
 
 Pushes to `master` trigger `.github/workflows/deploy.yml`, which builds `./dist` and deploys it using the official GitHub Pages Actions workflow (`actions/deploy-pages`).
 
-> **Note:** In GitHub repository settings (**Settings → Pages**), ensure the Build and deployment source is set to **GitHub Actions**. When cutting over from `quassel-irc.net` to `quassel-irc.org`, update `public/CNAME`, `astro.config.mjs` (`site`), and `public/robots.txt`.
+> **Note:** In GitHub repository settings (**Settings → Pages**), ensure the Build and deployment source is set to **GitHub Actions** and the custom domain is set to `quassel-irc.org`.
