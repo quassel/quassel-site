@@ -100,6 +100,21 @@ function isActive(href: string, children?: { href: string }[]): boolean {
     <div class="header-actions">
       <button
         type="button"
+        class="search-trigger"
+        data-search-trigger
+        aria-label="Search site"
+        title="Search (Ctrl+K or /)"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd class="search-trigger__kbd">/</kbd>
+      </button>
+
+      <button
+        type="button"
         class="icon-btn theme-toggle"
         id="theme-toggle"
         aria-label="Toggle color theme"
@@ -351,7 +366,53 @@ function isActive(href: string, children?: { href: string }[]): boolean {
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
+  }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 38px;
+    padding: 0 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .search-trigger:hover {
+    background: var(--bg-subtle);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .search-trigger__kbd {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1080px) {
+    .search-trigger__label,
+    .search-trigger__kbd {
+      display: none;
+    }
+
+    .search-trigger {
+      width: 38px;
+      padding: 0;
+      justify-content: center;
+    }
   }
 
   .icon-btn {

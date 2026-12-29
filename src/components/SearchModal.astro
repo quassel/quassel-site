@@ -1,0 +1,352 @@
+---
+// Static client-side search modal powered by Pagefind (zero backend, zero tracking).
+// Lazily imports /pagefind/pagefind.js only when opened.
+---
+
+<dialog id="search-modal" class="search-dialog" aria-label="Search Quassel IRC">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg class="search-input-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search news, downloads, features, docs..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search site content"
+      />
+      <kbd class="search-kbd">Esc</kbd>
+      <button type="button" class="search-close" id="search-close" aria-label="Close search">
+        &times;
+      </button>
+    </div>
+
+    <div class="search-status" id="search-status">
+      Type to search all 72+ news posts and pages.
+    </div>
+
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('search-modal');
+    var input = document.getElementById('search-input');
+    var resultsEl = document.getElementById('search-results');
+    var statusEl = document.getElementById('search-status');
+    var closeBtn = document.getElementById('search-close');
+    if (!dialog || !dialog.showModal || !input || !resultsEl || !statusEl) return;
+
+    var pagefind = null;
+    var loadError = false;
+    var debounceTimer = null;
+    var activeIndex = -1;
+
+    async function ensurePagefind() {
+      if (pagefind || loadError) return pagefind;
+      try {
+        var mod = await import('/pagefind/pagefind.js');
+        if (mod && typeof mod.init === 'function') {
+          await mod.init();
+        }
+        pagefind = mod;
+      } catch (e) {
+        loadError = true;
+        statusEl.textContent =
+          'Search index is generated on build. Run "npm run build" first to enable local search.';
+      }
+      return pagefind;
+    }
+
+    function openSearch() {
+      dialog.showModal();
+      input.focus();
+      input.select();
+      ensurePagefind();
+    }
+
+    function closeSearch() {
+      dialog.close();
+      activeIndex = -1;
+    }
+
+    function updateActive() {
+      var links = resultsEl.querySelectorAll('a.search-result');
+      links.forEach(function (el, idx) {
+        if (idx === activeIndex) {
+          el.classList.add('is-active');
+          el.scrollIntoView({ block: 'nearest' });
+        } else {
+          el.classList.remove('is-active');
+        }
+      });
+    }
+
+    async function runSearch(query) {
+      var q = query.trim();
+      activeIndex = -1;
+      if (!q) {
+        resultsEl.innerHTML = '';
+        statusEl.textContent = 'Type to search all 72+ news posts and pages.';
+        return;
+      }
+
+      var pf = await ensurePagefind();
+      if (!pf) return;
+
+      statusEl.textContent = 'Searching...';
+      var search = await pf.search(q);
+      var total = search.results.length;
+      if (total === 0) {
+        resultsEl.innerHTML = '';
+        statusEl.textContent = 'No results found for "' + q + '".';
+        return;
+      }
+
+      var slice = search.results.slice(0, 12);
+      var items = await Promise.all(
+        slice.map(function (r) {
+          return r.data();
+        })
+      );
+
+      statusEl.textContent =
+        total === 1
+          ? '1 result'
+          : total > slice.length
+            ? 'Showing top ' + slice.length + ' of ' + total + ' results'
+            : total + ' results';
+
+      resultsEl.innerHTML = '';
+      items.forEach(function (item) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.className = 'search-result';
+        a.href = item.url;
+
+        var title = document.createElement('div');
+        title.className = 'search-result__title';
+        title.textContent = (item.meta && item.meta.title) || item.url;
+
+        var path = document.createElement('div');
+        path.className = 'search-result__url';
+        path.textContent = item.url;
+
+        var excerpt = document.createElement('div');
+        excerpt.className = 'search-result__excerpt';
+        excerpt.innerHTML = item.excerpt || '';
+
+        a.appendChild(title);
+        a.appendChild(path);
+        a.appendChild(excerpt);
+        li.appendChild(a);
+        resultsEl.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll('[data-search-trigger]').forEach(function (btn) {
+      btn.addEventListener('click', openSearch);
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) closeSearch();
+    });
+
+    input.addEventListener('input', function () {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function () {
+        runSearch(input.value);
+      }, 120);
+    });
+
+    input.addEventListener('keydown', function (e) {
+      var links = resultsEl.querySelectorAll('a.search-result');
+      if (!links.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % links.length;
+        updateActive();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + links.length) % links.length;
+        updateActive();
+      } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+        e.preventDefault();
+        window.location.href = links[activeIndex].href;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closeSearch();
+        else openSearch();
+      } else if (
+        e.key === '/' &&
+        !dialog.open &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .search-dialog {
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    color: var(--text);
+    width: min(94vw, 640px);
+    max-height: min(82vh, 660px);
+    margin-top: 8vh;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .search-dialog::backdrop {
+    background: rgba(9, 14, 24, 0.65);
+    backdrop-filter: blur(4px);
+  }
+
+  .search-box {
+    display: flex;
+    flex-direction: column;
+    max-height: min(82vh, 660px);
+  }
+
+  .search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-input-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  #search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+    min-width: 0;
+  }
+
+  #search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-kbd {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.14rem 0.42rem;
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .search-close {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.45rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+  }
+
+  .search-close:hover {
+    color: var(--text);
+    background: var(--bg-subtle);
+  }
+
+  .search-status {
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .search-results:empty {
+    padding: 0;
+  }
+
+  .search-results :global(.search-result) {
+    display: block;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    color: var(--text);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .search-results :global(.search-result:hover),
+  .search-results :global(.search-result.is-active) {
+    background: var(--q-blue-tint);
+    border-color: var(--q-blue-border);
+  }
+
+  .search-results :global(.search-result__title) {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text);
+  }
+
+  .search-results :global(.search-result__url) {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--link);
+    margin-top: 0.1rem;
+  }
+
+  .search-results :global(.search-result__excerpt) {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  .search-results :global(.search-result__excerpt mark) {
+    background: var(--q-blue-tint-strong);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 0 0.18rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 520px) {
+    .search-kbd {
+      display: none;
+    }
+  }
+</style>

@@ -1,6 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { getRepoStats } from '../data/repo';
 import { SITE } from '../data/site';
+
+const repoStats = await getRepoStats();
 ---
 
 <PageLayout
@@ -34,6 +37,42 @@ import { SITE } from '../data/site';
 
     <section class="card channel-card">
       <h2>Code Contributions</h2>
+      <div class="repo-meta-row">
+        <a
+          href={repoStats.ciWorkflowUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ci-badge-link"
+          title="View Quassel CI workflow runs on GitHub Actions"
+        >
+          <img
+            src={repoStats.ciBadgeUrl}
+            alt="Quassel CI build status on master"
+            height="20"
+            loading="lazy"
+          />
+        </a>
+        {repoStats.stars !== null && (
+          <a
+            class="tag"
+            href={`${SITE.repoUrl}/stargazers`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            &#9733; {repoStats.stars.toLocaleString('en-US')} stars
+          </a>
+        )}
+        {repoStats.latestCommitSha && repoStats.latestCommitDate && (
+          <a
+            class="tag"
+            href={repoStats.latestCommitUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            master: {repoStats.latestCommitSha} ({repoStats.latestCommitDate})
+          </a>
+        )}
+      </div>
       <p>
         The preferred way of contributing patches to Quassel is via our{' '}
         <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">repository on GitHub</a>.
@@ -171,5 +210,24 @@ import { SITE } from '../data/site';
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 0.25rem;
+  }
+
+  .repo-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ci-badge-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ci-badge-link img {
+    height: 20px;
+    width: auto;
+    border-radius: 4px;
+    display: block;
   }
 </style>

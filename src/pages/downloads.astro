@@ -1,10 +1,15 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { getLatestRelease } from '../data/releases';
+import { getRepoStats } from '../data/repo';
 import { SITE } from '../data/site';
 import { findStableReleasePost, getPostUrl, getSortedPosts } from '../utils/news';
 
-const [latestRelease, allPosts] = await Promise.all([getLatestRelease(), getSortedPosts()]);
+const [latestRelease, allPosts, repoStats] = await Promise.all([
+  getLatestRelease(),
+  getSortedPosts(),
+  getRepoStats(),
+]);
 const releasePost = findStableReleasePost(allPosts, latestRelease.version);
 const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.githubReleaseUrl;
 ---
@@ -47,101 +52,22 @@ const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
     </div>
   </div>
 
+  <!-- Progressive-enhancement OS detection banner (hidden until JS detects OS) -->
+  <div class="os-detect-bar" id="os-detect-bar" hidden>
+    <span id="os-detect-text"></span>
+    <a class="btn btn--primary btn--sm" id="os-detect-link" href="#windows">Jump to downloads &darr;</a>
+  </div>
+
   <!-- Platform Download Cards -->
   <div class="grid grid--2 downloads-grid">
-    <!-- Windows -->
-    <section class="card dl-card" id="windows">
-      <div class="dl-card__header">
-        <h3>Windows (64-bit)</h3>
-        <span class="dl-card__badge">x86_64</span>
-      </div>
-      <p class="dl-card__intro">
-        Precompiled 64-bit builds including Core, Client, and standalone Monolithic Client.
-      </p>
-      <div class="asset-list">
-        {latestRelease.assets.windows.map((asset) => (
-          <div class="asset-row">
-            <div class="asset-row__info">
-              <div class="asset-row__title">{asset.label}</div>
-              <div class="asset-row__desc">{asset.description}</div>
-              <div class="asset-row__meta">
-                <code>{asset.filename}</code> &middot; {asset.size}
-                {asset.sha256Url && (
-                  <>
-                    {' '}&middot;{' '}
-                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
-                  </>
-                )}
-              </div>
-            </div>
-            <a
-              class:list={['btn', asset.primary ? 'btn--primary' : 'btn--secondary', 'btn--sm']}
-              href={asset.url}
-            >
-              Download
-            </a>
-          </div>
-        ))}
-      </div>
-      <div class="callout callout--success dl-note">
-        <div class="callout__title">Windows Code Signing</div>
-        <p>
-          Free code signing on Windows is provided by{' '}
-          <a href="https://signpath.io/" target="_blank" rel="noopener noreferrer">SignPath.io</a>,
-          certificate by{' '}
-          <a href="https://signpath.org/" target="_blank" rel="noopener noreferrer">
-            SignPath Foundation
-          </a>
-          . See our{' '}
-          <a href={SITE.codeSigningPolicyUrl} target="_blank" rel="noopener noreferrer">
-            Code Signing Policy
-          </a>{' '}
-          for verification instructions.
-        </p>
-      </div>
-    </section>
-
-    <!-- macOS -->
-    <section class="card dl-card" id="macos">
-      <div class="dl-card__header">
-        <h3>macOS</h3>
-        <span class="dl-card__badge">DMG</span>
-      </div>
-      <p class="dl-card__intro">
-        Choose the all-in-one Monolithic Client, or separate Client and Core packages.
-      </p>
-      <div class="asset-list">
-        {latestRelease.assets.macos.map((asset) => (
-          <div class="asset-row">
-            <div class="asset-row__info">
-              <div class="asset-row__title">{asset.label}</div>
-              <div class="asset-row__desc">{asset.description}</div>
-              <div class="asset-row__meta">
-                <code>{asset.filename}</code> &middot; {asset.size}
-                {asset.sha256Url && (
-                  <>
-                    {' '}&middot;{' '}
-                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
-                  </>
-                )}
-              </div>
-            </div>
-            <a
-              class:list={['btn', asset.primary ? 'btn--primary' : 'btn--secondary', 'btn--sm']}
-              href={asset.url}
-            >
-              Download
-            </a>
-          </div>
-        ))}
-      </div>
-    </section>
-
     <!-- Linux -->
-    <section class="card dl-card" id="linux">
+    <section class="card dl-card" id="linux" data-os="linux">
       <div class="dl-card__header">
         <h3>Linux Distribution Packages</h3>
-        <span class="dl-card__badge">Native</span>
+        <div class="dl-card__badges">
+          <span class="os-detected-pill" hidden>Your OS</span>
+          <span class="dl-card__badge">Native</span>
+        </div>
       </div>
       <div class="prose dl-prose">
         <p>
@@ -174,6 +100,119 @@ const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
           If you would like to maintain packages for your distribution, please{' '}
           <a href="/get-involved/">get in touch with us</a>!
         </p>
+      </div>
+      <div class="distro-actions">
+        <a
+          class="btn btn--secondary btn--sm"
+          href={repoStats.repologyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Check Distro Versions on Repology &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- Windows -->
+    <section class="card dl-card" id="windows" data-os="windows">
+      <div class="dl-card__header">
+        <h3>Windows (64-bit)</h3>
+        <div class="dl-card__badges">
+          <span class="os-detected-pill" hidden>Your OS</span>
+          <span class="dl-card__badge">x86_64</span>
+        </div>
+      </div>
+      <p class="dl-card__intro">
+        Precompiled 64-bit builds including Core, Client, and standalone Monolithic Client.
+      </p>
+      <div class="asset-list">
+        {latestRelease.assets.windows.map((asset) => (
+          <div class="asset-row">
+            <div class="asset-row__info">
+              <div class="asset-row__title">{asset.label}</div>
+              <div class="asset-row__desc">{asset.description}</div>
+              <div class="asset-row__meta">
+                <code>{asset.filename}</code> &middot; {asset.size}
+                {asset.sha256Url && (
+                  <>
+                    {' '}&middot;{' '}
+                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
+                  </>
+                )}
+              </div>
+            </div>
+            <a
+              class:list={['btn', asset.primary ? 'btn--primary' : 'btn--secondary', 'btn--sm']}
+              href={asset.url}
+            >
+              Download
+            </a>
+          </div>
+        ))}
+      </div>
+      <div class="callout callout--success dl-note">
+        <div class="callout__title">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M9.661 2.237a.531.531 0 0 1 .678 0 11.947 11.947 0 0 0 7.078 2.749.5.5 0 0 1 .479.425c.069.52.104 1.05.104 1.59 0 5.162-3.26 9.563-7.834 11.256a.48.48 0 0 1-.332 0C5.26 16.564 2 12.163 2 7c0-.538.035-1.069.104-1.589a.5.5 0 0 1 .48-.425 11.947 11.947 0 0 0 7.077-2.75Zm4.196 5.954a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          Windows Code Signing
+        </div>
+        <p>
+          Free code signing on Windows is provided by{' '}
+          <a href="https://signpath.io/" target="_blank" rel="noopener noreferrer">SignPath.io</a>,
+          certificate by{' '}
+          <a href="https://signpath.org/" target="_blank" rel="noopener noreferrer">
+            SignPath Foundation
+          </a>
+          . See our{' '}
+          <a href={SITE.codeSigningPolicyUrl} target="_blank" rel="noopener noreferrer">
+            Code Signing Policy
+          </a>{' '}
+          for verification instructions.
+        </p>
+      </div>
+    </section>
+
+    <!-- macOS -->
+    <section class="card dl-card" id="macos" data-os="macos">
+      <div class="dl-card__header">
+        <h3>macOS</h3>
+        <div class="dl-card__badges">
+          <span class="os-detected-pill" hidden>Your OS</span>
+          <span class="dl-card__badge">DMG</span>
+        </div>
+      </div>
+      <p class="dl-card__intro">
+        Choose the all-in-one Monolithic Client, or separate Client and Core packages.
+      </p>
+      <div class="asset-list">
+        {latestRelease.assets.macos.map((asset) => (
+          <div class="asset-row">
+            <div class="asset-row__info">
+              <div class="asset-row__title">{asset.label}</div>
+              <div class="asset-row__desc">{asset.description}</div>
+              <div class="asset-row__meta">
+                <code>{asset.filename}</code> &middot; {asset.size}
+                {asset.sha256Url && (
+                  <>
+                    {' '}&middot;{' '}
+                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
+                  </>
+                )}
+              </div>
+            </div>
+            <a
+              class:list={['btn', asset.primary ? 'btn--primary' : 'btn--secondary', 'btn--sm']}
+              href={asset.url}
+            >
+              Download
+            </a>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -265,7 +304,35 @@ const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
   <!-- Development Snapshots, Git, and Historic Releases -->
   <div class="grid grid--2 extra-grid">
     <section class="card prose" id="snapshots">
-      <h3>Development Snapshots &amp; Nightly Builds</h3>
+      <div class="snapshots-head">
+        <h3>Development Snapshots &amp; Nightly Builds</h3>
+        <div class="ci-status-row">
+          <a
+            href={repoStats.ciWorkflowUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ci-badge-link"
+            title="View Quassel CI workflow runs on GitHub Actions"
+          >
+            <img
+              src={repoStats.ciBadgeUrl}
+              alt="Quassel CI build status on master"
+              height="20"
+              loading="lazy"
+            />
+          </a>
+          {repoStats.latestCommitSha && repoStats.latestCommitDate && (
+            <a
+              class="tag"
+              href={repoStats.latestCommitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              master: {repoStats.latestCommitSha} ({repoStats.latestCommitDate})
+            </a>
+          )}
+        </div>
+      </div>
       <p>
         Untested, automated development builds from <code>master</code> are available via GitHub
         Actions:
@@ -370,6 +437,43 @@ const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
       </ul>
     </section>
   </div>
+
+  <script is:inline>
+    (function () {
+      var uaData = navigator.userAgentData && navigator.userAgentData.platform;
+      var raw = (uaData || navigator.platform || navigator.userAgent || '').toLowerCase();
+      var os = null;
+      var label = '';
+      if (raw.indexOf('win') !== -1) {
+        os = 'windows';
+        label = 'Windows';
+      } else if (raw.indexOf('mac') !== -1 && raw.indexOf('iphone') === -1 && raw.indexOf('ipad') === -1) {
+        os = 'macos';
+        label = 'macOS';
+      } else if (raw.indexOf('linux') !== -1 && raw.indexOf('android') === -1) {
+        os = 'linux';
+        label = 'Linux';
+      }
+      if (!os) return;
+
+      var card = document.querySelector('.dl-card[data-os="' + os + '"]');
+      if (card) {
+        card.classList.add('dl-card--recommended');
+        var pill = card.querySelector('.os-detected-pill');
+        if (pill) pill.hidden = false;
+      }
+
+      var bar = document.getElementById('os-detect-bar');
+      var text = document.getElementById('os-detect-text');
+      var link = document.getElementById('os-detect-link');
+      if (bar && text && link) {
+        text.textContent = 'Detected ' + label + ' — recommended downloads highlighted below.';
+        link.href = '#' + os;
+        link.textContent = 'Jump to ' + label + ' ↓';
+        bar.hidden = false;
+      }
+    })();
+  </script>
 </PageLayout>
 
 <style>
@@ -420,6 +524,32 @@ const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
   .dl-card {
     display: flex;
     flex-direction: column;
+    scroll-margin-top: 84px;
+  }
+
+  .dl-card--recommended {
+    border-color: var(--q-blue);
+    box-shadow: 0 0 0 1px var(--q-blue-border), var(--shadow-md);
+  }
+
+  .os-detect-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--q-blue-tint);
+    border: 1px solid var(--q-blue-border);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .os-detect-bar[hidden] {
+    display: none;
   }
 
   .dl-card__header {
@@ -428,6 +558,62 @@ const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
     justify-content: space-between;
     gap: 0.75rem;
     margin-bottom: 0.5rem;
+  }
+
+  .dl-card__badges {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .os-detected-pill {
+    font-size: 0.74rem;
+    font-weight: 750;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: var(--q-blue);
+    color: #ffffff;
+  }
+
+  .os-detected-pill[hidden] {
+    display: none;
+  }
+
+  .distro-actions {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .snapshots-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .snapshots-head h3 {
+    margin: 0;
+  }
+
+  .ci-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .ci-badge-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ci-badge-link img {
+    margin: 0;
+    border: none;
+    border-radius: 4px;
+    height: 20px;
+    width: auto;
   }
 
   .dl-card__header h3 {
