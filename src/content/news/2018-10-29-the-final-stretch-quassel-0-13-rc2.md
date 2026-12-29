@@ -18,9 +18,9 @@ Most significant changes compared to rc1:
 Please see the [updated ChangeLog](https://github.com/quassel/quassel/blob/0.13-rc2/ChangeLog) for more. Of course, the information and caveats mentioned in the [release announcement for 0.13-rc1](/2018/07/a-candidate-long-in-the-making-quassel-0-13-rc1/) still apply.
 
 Please head on over to the [downloads page](/downloads) to grab the packages, or just click here:
-- [Source tarball](https://quassel-irc.org/pub/quassel-0.13-rc2.tar.bz2)
-- OSX [core](https://quassel-irc.org/pub/QuasselCore_MacOSX-x86_64_0.13-rc2.dmg), [standalone client](https://quassel-irc.org/pub/QuasselClient_MacOSX-x86_64_0.13-rc2.dmg), [monolithic client](https://quassel-irc.org/pub/QuasselCore_MacOSX-x86_64_0.13-rc2.dmg)
-- Windows installer ([32 bit](https://quassel-irc.org/pub/quassel-x86-setup-0.13-rc2.exe), [64 bit](https://quassel-irc.org/pub/quassel-x64-setup-0.13-rc2.exe)) containing core, client and the standalone client
+- [Source tarball](https://pub.quassel-irc.org/quassel-0.13-rc2.tar.bz2)
+- OSX [core](https://pub.quassel-irc.org/QuasselCore_MacOSX-x86_64_0.13-rc2.dmg), [standalone client](https://pub.quassel-irc.org/QuasselClient_MacOSX-x86_64_0.13-rc2.dmg), [monolithic client](https://pub.quassel-irc.org/QuasselCore_MacOSX-x86_64_0.13-rc2.dmg)
+- Windows installer ([32 bit](https://pub.quassel-irc.org/quassel-x86-setup-0.13-rc2.exe), [64 bit](https://pub.quassel-irc.org/quassel-x64-setup-0.13-rc2.exe)) containing core, client and the standalone client
 
 We expect to do a final 0.13.0 release in just a few days, pending discovery of serious issues that would warrant another delay.
 

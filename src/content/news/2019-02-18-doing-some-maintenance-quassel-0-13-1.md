@@ -14,7 +14,7 @@ So if you happen to run Quassel 0.13.0 on a system or distro still using Qt4, be
 
 Quassel 0.13.1 also makes database schema upgrades more robust by making them resumable, and allows to configure the listen addresses for the built-in identd. Please see the [ChangeLog](https://github.com/quassel/quassel/blob/0.13.1/ChangeLog#L16) for a full list of changes.
 
-As always, you can find the [sources](https://quassel-irc.org/pub/quassel-0.13.1.tar.bz2), as well as precompiled binaries for Windows and OSX on the [downloads page](/downloads).
+As always, you can find the [sources](https://pub.quassel-irc.org/quassel-0.13.1.tar.bz2), as well as precompiled binaries for Windows and OSX on the [downloads page](/downloads).
 
 Cheers,\
 ~ Sputnick

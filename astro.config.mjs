@@ -63,5 +63,6 @@ export default defineConfig({
     '/contact': '/get-involved/',
     '/year-archive': '/archive/',
     '/nightly': '/downloads/#snapshots',
+    '/pub': 'https://pub.quassel-irc.org/',
   },
 });

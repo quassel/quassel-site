@@ -6,9 +6,9 @@ tags:
   - release
 ---
 
-It's been a while that we have announced a new release. Somehow, 0.4.2 and 0.4.3 never made it to the frontpage… Anyway, we haven't been lazy and quietly worked on bringing you a brand new feature release: [quassel-0.5.0](https://quassel-irc.org/pub/quassel-0.5.0.tar.bz2)!
+It's been a while that we have announced a new release. Somehow, 0.4.2 and 0.4.3 never made it to the frontpage… Anyway, we haven't been lazy and quietly worked on bringing you a brand new feature release: [quassel-0.5.0](https://pub.quassel-irc.org/quassel-0.5.0.tar.bz2)!
 
-You can find most features we have added in the [FeatureLog](https://quassel-irc.org/pub/ChangeLog), and if you are *really* interested, you can also browse the [Git history](http://git.quassel-irc.org/?p=quassel.git;a=shortlog;h=refs/heads/0.5). A list of the most important things has been added below for your convenience. First though I want to get a few important notes out:
+You can find most features we have added in the [FeatureLog](https://pub.quassel-irc.org/ChangeLog), and if you are *really* interested, you can also browse the [Git history](http://git.quassel-irc.org/?p=quassel.git;a=shortlog;h=refs/heads/0.5). A list of the most important things has been added below for your convenience. First though I want to get a few important notes out:
 
 **Client/Core protocol, database schema and config file update:** As mentioned before, a 0.5 Quassel Core will not work with a 0.4 client and vice versa. You will have to update both components. First time you run a 0.5 core or client, the config files and database will automatically be updated to the new format. Downgrades are not supported, so do make a backup if you intend to go back to 0.4 afterwards!
 
