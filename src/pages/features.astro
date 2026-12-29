@@ -1,0 +1,140 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../data/site';
+
+const featureGroups = [
+  {
+    title: 'Distributed Core & Client Architecture',
+    summary: 'Stay connected around the clock and resume your session from anywhere.',
+    items: [
+      'Separate Quassel Core (always-on server) and Quassel Client (GUI) connected over an encrypted protocol.',
+      'Attach multiple clients simultaneously from desktop and mobile devices with live state synchronization.',
+      'Monolithic all-in-one build available when you prefer a traditional local IRC client without running a separate core.',
+      'Multi-user core support with SQLite (zero-config) or PostgreSQL storage backends and 64-bit timestamps/message IDs for massive backlogs.',
+      'Optional LDAP authentication backend, HAProxy protocol support, Prometheus metrics daemon, and container-friendly environment configuration.',
+    ],
+  },
+  {
+    title: 'Modern, Flexible Interface',
+    summary: 'Tailor every panel, view, and color scheme to match your workflow.',
+    items: [
+      'Fully dockable nicklist, topic bar, chat lists, and custom filtered chat views (e.g. separate work, open-source, or highlight views).',
+      'Full Qt Stylesheet (QSS) theming support with built-in dark and light stylesheets, customizable sender colors, and Breeze / Breeze Dark icon themes.',
+      'Chat list search/filtering, channel list dialog with advanced search, and keyboard shortcuts for text formatting.',
+      'Native desktop integration including optional KDE Frameworks support (spell checking via Sonnet, system notifications, StatusNotifier tray icons).',
+      'Backlog fetch-on-demand so even huge histories load quickly and smoothly.',
+    ],
+  },
+  {
+    title: 'Modern IRC & IRCv3 Support',
+    summary: 'Built for contemporary IRC networks and power users.',
+    items: [
+      'Extensive IRCv3 capability negotiation including SASL (PLAIN & EXTERNAL), away-notify, multi-prefix, account-notify, and more.',
+      'Full UTF-8 support by default with per-network encoding overrides.',
+      'Rendering of standard and extended mIRC colors, hex colors, italics, underline, reverse, and strikethrough formatting.',
+      'Powerful command aliases with dynamic parameters, configurable IRC rate limits, and optional built-in identd.',
+      'Core-side synced highlight rules, flexible ignore rules with full regular-expression support, and synchronized read marker lines.',
+    ],
+  },
+  {
+    title: 'Security & Privacy First',
+    summary: 'Your conversations stay between you, your core, and your IRC servers.',
+    items: [
+      'TLS/SSL encryption for both client-to-core and core-to-IRC connections with strict certificate handling and SHA-512 digest verification.',
+      'Client certificate authentication for IRC networks supporting CertFP (such as Libera Chat and OFTC).',
+      'Optional Blowfish (CBC) channel encryption support.',
+      'Zero telemetry, zero analytics, zero tracking—100% Free and Open Source Software under the GPL.',
+    ],
+  },
+];
+---
+
+<PageLayout
+  title="Features"
+  subtitle="Designed for comfortable, always-on IRC across every platform you use."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Features' },
+  ]}
+>
+  <div class="grid grid--2 features-grid">
+    {featureGroups.map((group) => (
+      <section class="card feature-card">
+        <h2 class="feature-card__title">{group.title}</h2>
+        <p class="feature-card__summary">{group.summary}</p>
+        <ul class="feature-list">
+          {group.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="callout callout--info features-cta">
+    <p>
+      Want to see the complete history of user-facing improvements between versions? Read the{' '}
+      <a href={`${SITE.repoUrl}/blob/master/ChangeLog`} target="_blank" rel="noopener noreferrer">
+        ChangeLog on GitHub
+      </a>{' '}
+      or check the{' '}
+      <a href={SITE.wikiUrl} target="_blank" rel="noopener noreferrer">
+        Quassel Wiki
+      </a>{' '}
+      for detailed setup guides.
+    </p>
+  </div>
+
+  <div class="features-actions">
+    <a class="btn btn--primary" href="/downloads/">Download Quassel</a>
+    <a class="btn btn--secondary" href="/screenshots/">View Screenshots</a>
+    <a class="btn btn--secondary" href="/about/">About the Project</a>
+  </div>
+</PageLayout>
+
+<style>
+  .features-grid {
+    gap: 1.5rem;
+  }
+
+  .feature-card__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .feature-card__summary {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+
+  .feature-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .feature-list li {
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .features-cta {
+    margin-top: 2rem;
+  }
+
+  .features-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+  }
+</style>

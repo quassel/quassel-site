@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import PostCard from '../components/PostCard.astro';
+import { getLatestRelease } from '../data/releases';
+import { SITE } from '../data/site';
+import { findStableReleasePost, getPostUrl, getSortedPosts } from '../utils/news';
+
+const [allPosts, latestRelease] = await Promise.all([getSortedPosts(), getLatestRelease()]);
+const latestPosts = allPosts.slice(0, 5);
+const releasePost = findStableReleasePost(allPosts, latestRelease.version);
+const releaseNotesUrl = releasePost ? getPostUrl(releasePost) : latestRelease.githubReleaseUrl;
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <a class="release-pill" href={releaseNotesUrl}>
+          <span class="release-pill__badge">v{latestRelease.version}</span>
+          <span>Latest stable release &mdash; Read release notes &rarr;</span>
+        </a>
+
+        <div class="hero__brand">
+          <img
+            src="/images/quassel-icon.svg"
+            alt="Quassel IRC logo"
+            width="86"
+            height="86"
+            class="hero__icon"
+          />
+          <div class="hero__brand-text">
+            <h1 class="hero__title">{SITE.title}</h1>
+            <p class="hero__tagline">{SITE.tagline}</p>
+          </div>
+        </div>
+
+        <p class="hero__lead">
+          A modern, cross-platform, distributed graphical IRC client based on Qt. Keep a central
+          core connected 24/7, and attach or detach from Linux, Windows, macOS, or mobile whenever
+          you like&mdash;or run it standalone as a traditional client.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--hero-light" href="/downloads/">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 0 0-1.09-1.03l-2.955 3.129V2.75Z"
+              />
+              <path
+                d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z"
+              />
+            </svg>
+            Download Quassel {latestRelease.version}
+          </a>
+          <a class="btn btn--hero-outline" href="/features/">Explore Features</a>
+          <a
+            class="btn btn--hero-outline"
+            href={SITE.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <ArchitectureDiagram />
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        <div class="card pillar">
+          <div class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="6" rx="2" />
+              <rect x="2" y="15" width="20" height="6" rx="2" />
+              <line x1="6" y1="6" x2="6.01" y2="6" />
+              <line x1="6" y1="18" x2="6.01" y2="18" />
+              <path d="M12 9v6" />
+            </svg>
+          </div>
+          <h2>Distributed by Design</h2>
+          <p>
+            Run <strong>Quassel Core</strong> on a server or always-on machine and attach multiple
+            clients simultaneously. Your chat history, highlights, and read markers stay seamlessly
+            synced everywhere. Prefer simplicity? Use the all-in-one <strong>Monolithic</strong>
+            build.
+          </p>
+        </div>
+
+        <div class="card pillar">
+          <div class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="14" height="10" rx="2" />
+              <path d="M6 17h6" />
+              <path d="M9 13v4" />
+              <rect x="16" y="9" width="6" height="12" rx="1.5" />
+            </svg>
+          </div>
+          <h2>Cross-Platform</h2>
+          <p>
+            Built on the Qt framework with native desktop builds for <strong>Linux</strong>,
+            <strong>Windows</strong>, and <strong>macOS</strong>, plus community-maintained mobile
+            clients for <a href="https://quasseldroid.info/" target="_blank" rel="noopener noreferrer">Android</a>
+            and iOS.
+          </p>
+        </div>
+
+        <div class="card pillar">
+          <div class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h2>Modern, Customizable &amp; Free</h2>
+          <p>
+            Dockable chat views, custom QSS stylesheets, Breeze &amp; dark icon themes, IRCv3
+            support, encrypted TLS/Blowfish communication, and zero telemetry&mdash;free and open
+            source under the GPL.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Latest News</h2>
+          <p class="section-subtitle">Release announcements and project updates from the Quassel team.</p>
+        </div>
+        <div class="news-header-links">
+          <a class="btn btn--secondary btn--sm" href="/archive/">By Year</a>
+          <a class="btn btn--secondary btn--sm" href="/tags/">Tags</a>
+          <a class="btn btn--secondary btn--sm" href="/rss.xml">RSS</a>
+          <a class="btn btn--primary btn--sm" href="/news/">All {allPosts.length} Posts &rarr;</a>
+        </div>
+      </div>
+
+      <div class="news-stack">
+        {latestPosts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Community CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="community-banner">
+        <div>
+          <h2>Need help or want to get involved?</h2>
+          <p>
+            Join us on <strong>#quassel</strong> on Libera Chat, explore the documentation wiki, or
+            contribute patches via GitHub pull requests.
+          </p>
+        </div>
+        <div class="community-banner__actions">
+          <a
+            class="btn btn--primary"
+            href={SITE.webchatUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join #quassel (Webchat)
+          </a>
+          <a class="btn btn--secondary" href="/get-involved/">Get Involved</a>
+          <a
+            class="btn btn--secondary"
+            href={SITE.wikiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Docs &amp; Wiki
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: radial-gradient(circle at 18% 20%, rgba(78, 161, 255, 0.35), transparent 48%),
+      linear-gradient(135deg, #093f85 0%, #0e57b5 48%, #227be8 100%);
+    color: #ffffff;
+    padding: 3.75rem 0 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .release-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 1.35rem;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease;
+  }
+
+  .release-pill:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .release-pill__badge {
+    background: #ffffff;
+    color: #0c56b2;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .hero__brand {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .hero__icon {
+    width: clamp(72px, 6.8vw, 88px);
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+  }
+
+  .hero__brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero__title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .hero__tagline {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: rgba(224, 242, 254, 0.94);
+  }
+
+  .hero__lead {
+    margin: 0 0 1.6rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 56ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  /* Pillars */
+  .pillar h2 {
+    margin: 0.85rem 0 0.5rem;
+    font-size: 1.18rem;
+    font-weight: 750;
+    color: var(--text);
+  }
+
+  .pillar p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .pillar__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--q-blue-tint);
+    color: var(--q-blue);
+    border: 1px solid var(--q-blue-border);
+  }
+
+  /* News list */
+  .news-header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .news-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Community banner */
+  .community-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .community-banner h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .community-banner p {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+
+  .community-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 920px) {
+    .hero {
+      padding: 2.75rem 0 3rem;
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

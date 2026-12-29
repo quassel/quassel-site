@@ -1,0 +1,85 @@
+---
+import type { GetStaticPathsOptions, Page } from 'astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getSortedPosts, type NewsPost } from '../../utils/news';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = await getSortedPosts();
+  return paginate(posts, { pageSize: 10 });
+}
+
+interface Props {
+  page: Page<NewsPost>;
+}
+
+const { page } = Astro.props;
+const title = page.currentPage === 1 ? 'News & Announcements' : `News — Page ${page.currentPage}`;
+---
+
+<PageLayout
+  title={title}
+  subtitle="Release notes, development updates, and project news from the Quassel IRC team."
+  breadcrumbs={
+    page.currentPage === 1
+      ? [{ label: 'Home', href: '/' }, { label: 'News' }]
+      : [
+          { label: 'Home', href: '/' },
+          { label: 'News', href: '/news/' },
+          { label: `Page ${page.currentPage}` },
+        ]
+  }
+>
+  <div class="archive-toolbar">
+    <span class="archive-toolbar__count">
+      Showing {page.start + 1}&ndash;{page.end + 1} of {page.total} posts
+    </span>
+    <div class="archive-toolbar__links">
+      <a class="btn btn--secondary btn--sm" href="/archive/">Browse by Year</a>
+      <a class="btn btn--secondary btn--sm" href="/tags/">Browse by Tag</a>
+      <a class="btn btn--secondary btn--sm" href="/rss.xml">RSS Feed</a>
+    </div>
+  </div>
+
+  <div class="posts-list">
+    {page.data.map((post) => <PostCard post={post} />)}
+  </div>
+
+  <Pagination
+    currentPage={page.currentPage}
+    lastPage={page.lastPage}
+    prevUrl={page.url.prev}
+    nextUrl={page.url.next}
+    baseUrl="/news"
+  />
+</PageLayout>
+
+<style>
+  .archive-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .archive-toolbar__count {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .archive-toolbar__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

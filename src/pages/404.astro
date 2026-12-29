@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" noIndex={true}>
+  <section class="section">
+    <div class="container container--prose not-found">
+      <img src="/images/quassel-icon.svg" alt="" width="72" height="72" />
+      <p class="not-found__code">404</p>
+      <h1>Page not found</h1>
+      <p class="not-found__desc">
+        The page you requested doesn't exist or may have moved during our website migration.
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href="/">Go to Homepage</a>
+        <a class="btn btn--secondary" href="/downloads/">Downloads</a>
+        <a class="btn btn--secondary" href="/news/">News Archive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding: 3rem 1.25rem;
+  }
+
+  .not-found__code {
+    margin: 0.75rem 0 0;
+    font-size: 4rem;
+    font-weight: 850;
+    line-height: 1;
+    color: var(--q-blue);
+    letter-spacing: -0.04em;
+  }
+
+  .not-found h1 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  .not-found__desc {
+    margin: 0 auto 1.75rem;
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+</style>

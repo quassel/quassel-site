@@ -1,0 +1,120 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { formatDateShort, getPostUrl, getSortedPosts, type NewsPost } from '../utils/news';
+
+const posts = await getSortedPosts();
+const byYear = new Map<number, NewsPost[]>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+
+const years = Array.from(byYear.entries()).sort((a, b) => b[0] - a[0]);
+---
+
+<PageLayout
+  title="News Archive by Year"
+  subtitle={`Complete chronological index of all ${posts.length} Quassel IRC news posts since 2008.`}
+  prose={true}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'News', href: '/news/' },
+    { label: 'By Year' },
+  ]}
+>
+  <nav class="year-pills" aria-label="Jump to year">
+    {years.map(([year, list]) => (
+      <a class="tag" href={`#year-${year}`}>
+        {year} ({list.length})
+      </a>
+    ))}
+  </nav>
+
+  <div class="year-groups">
+    {years.map(([year, list]) => (
+      <section class="card year-group" id={`year-${year}`}>
+        <h2 class="year-group__title">
+          {year} <span class="year-group__count">{list.length} {list.length === 1 ? 'post' : 'posts'}</span>
+        </h2>
+        <ul class="year-list">
+          {list.map((post) => (
+            <li class="year-list__item">
+              <time datetime={formatDateShort(post.data.date)}>{formatDateShort(post.data.date)}</time>
+              <a href={getPostUrl(post)}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</PageLayout>
+
+<style>
+  .year-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .year-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .year-group {
+    scroll-margin-top: 84px;
+  }
+
+  .year-group__title {
+    margin: 0 0 0.85rem;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .year-group__count {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .year-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .year-list__item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .year-list__item time {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .year-list__item a {
+    font-weight: 600;
+  }
+
+  @media (max-width: 520px) {
+    .year-list__item {
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+  }
+</style>

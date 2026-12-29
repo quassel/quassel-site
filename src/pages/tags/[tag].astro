@@ -1,0 +1,51 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getSortedPosts, type NewsPost } from '../../utils/news';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  const tagMap = new Map<string, NewsPost[]>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const list = tagMap.get(tag) ?? [];
+      list.push(post);
+      tagMap.set(tag, list);
+    }
+  }
+  return Array.from(tagMap.entries()).map(([tag, taggedPosts]) => ({
+    params: { tag },
+    props: { tag, posts: taggedPosts },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: NewsPost[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<PageLayout
+  title={`Tag: #${tag}`}
+  subtitle={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} tagged with #${tag}.`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'News', href: '/news/' },
+    { label: 'Tags', href: '/tags/' },
+    { label: `#${tag}` },
+  ]}
+>
+  <div class="posts-list">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</PageLayout>
+
+<style>
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

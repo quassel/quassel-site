@@ -1,35 +1,56 @@
-name: Build and deploy the quassel-irc.org site
+name: Build and Deploy Quassel IRC Site
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  jekyll:
+  build:
     runs-on: ubuntu-latest
-    name: Build and deploy the quassel-irc.org site
     steps:
-      - name: 📂 Checkout source files
-        uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: 💎 Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          ruby-version: 2.7
+          node-version: lts/*
+          cache: npm
 
-      - name: 🔨 Install dependencies & build site
-        uses: limjh16/jekyll-action-ts@v2
-        with:
-          enable_cache: true
+      - name: Install dependencies
+        run: npm ci
 
-      - name: 🚀 Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Build static site
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          cname: quassel-irc.net # Temporary domain name, until the site is ready for production
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          user_name: Quassel IRC CI
-          user_email: ci@quassel-irc.org
-          publish_dir: ./_site
-          publish_branch: gh-pages
-          commit_message: "${{ github.event.head_commit.message }}\n\nDeployed-from:"
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

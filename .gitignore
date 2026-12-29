@@ -1,6 +1,11 @@
-.bundle/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-_site/
-vendor/
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
