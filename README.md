@@ -14,8 +14,9 @@ npm run dev      # Starts local dev server at http://localhost:4321
 To test a full production build locally:
 
 ```bash
-npm run build    # Generates static site into ./dist
+npm run build    # Generates static site into ./dist and builds Pagefind index
 npm run preview  # Serves ./dist locally
+npm run format   # Rewraps and formats Markdown content files with Prettier
 ```
 
 ## Updating Content (via Pull Requests)

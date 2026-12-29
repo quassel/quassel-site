@@ -8,7 +8,8 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "format": "prettier --write \"src/content/**/*.md\" README.md"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
@@ -16,6 +17,7 @@
     "astro": "^5.7.10"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "prettier": "^3.10.3"
   }
 }
