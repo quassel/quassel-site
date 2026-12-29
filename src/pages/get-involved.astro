@@ -1,0 +1,175 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<PageLayout
+  title="Get Involved"
+  subtitle="Quassel IRC is made by its community—join us on IRC, help triage issues, improve documentation, or submit pull requests."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Get Involved' }]}
+>
+  <p class="intro-lead">
+    Quassel IRC is made by many people, and we welcome any form of contribution. Whether you have a
+    question, want to report a bug, help with packaging or translations, or work on a new feature,
+    it is always a good idea to get in touch with the community first.
+  </p>
+
+  <div class="grid grid--2 channels-grid">
+    <section class="card channel-card">
+      <h2>IRC (Preferred)</h2>
+      <p>
+        Unsurprisingly, IRC is the best way to reach the Quassel developers and community. Join our
+        main channel <strong>#quassel</strong> (or <strong>#quassel.de</strong> for German) on{' '}
+        <strong>Libera Chat</strong>. We always welcome new users!
+      </p>
+      <div class="channel-card__actions">
+        <a class="btn btn--primary btn--sm" href={SITE.webchatUrl} target="_blank" rel="noopener noreferrer">
+          Open Libera Webchat
+        </a>
+        <a class="btn btn--secondary btn--sm" href={SITE.ircUrl}>
+          Open in IRC Client
+        </a>
+      </div>
+    </section>
+
+    <section class="card channel-card">
+      <h2>Code Contributions</h2>
+      <p>
+        The preferred way of contributing patches to Quassel is via our{' '}
+        <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">repository on GitHub</a>.
+        Fork the repository and open a pull request. It may sometimes take a while until PRs get
+        reviewed, but they will not get lost. Talking to the developers on IRC before implementing a
+        larger feature is always appreciated.
+      </p>
+      <div class="channel-card__actions">
+        <a class="btn btn--secondary btn--sm" href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">
+          quassel/quassel on GitHub
+        </a>
+        <a class="btn btn--secondary btn--sm" href={SITE.siteRepoUrl} target="_blank" rel="noopener noreferrer">
+          Website Repo (PRs welcome)
+        </a>
+      </div>
+    </section>
+
+    <section class="card channel-card">
+      <h2>Bugs &amp; Feature Requests</h2>
+      <p>
+        We track bugs and feature requests on our{' '}
+        <a href={SITE.bugTrackerUrl} target="_blank" rel="noopener noreferrer">
+          Redmine bug tracker
+        </a>{' '}
+        (GitHub Issues are not used). We can also always use help triaging existing reports and
+        converting useful patches into pull requests on GitHub.
+      </p>
+      <div class="channel-card__actions">
+        <a
+          class="btn btn--secondary btn--sm"
+          href={SITE.bugTrackerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Bug Tracker &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section class="card channel-card">
+      <h2>Wiki &amp; Documentation</h2>
+      <p>
+        Our{' '}
+        <a href={SITE.wikiUrl} target="_blank" rel="noopener noreferrer">Wiki</a> is the central
+        repository for setup guides, troubleshooting tips, and user documentation. It is largely
+        community-driven, so feel free to help keep it accurate and up to date!
+      </p>
+      <div class="channel-card__actions">
+        <a
+          class="btn btn--secondary btn--sm"
+          href={SITE.wikiUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Browse the Wiki &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section class="card channel-card">
+      <h2>Mailing Lists</h2>
+      <p>
+        We also host project mailing lists for announcements and discussions. Check the{' '}
+        <a href={SITE.mailingListsUrl} target="_blank" rel="noopener noreferrer">
+          listserver pages
+        </a>{' '}
+        to browse archives or subscribe.
+      </p>
+      <div class="channel-card__actions">
+        <a
+          class="btn btn--secondary btn--sm"
+          href={SITE.mailingListsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Mailing Lists &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section class="card channel-card">
+      <h2>Email Contact</h2>
+      <p>
+        For developer inquiries that don&rsquo;t fit IRC or the bug tracker, you can reach the
+        development team by email at <code>devel &lt;at&gt; quassel-irc.org</code>. For website or
+        privacy-related questions, contact <code>admin &lt;at&gt; quassel-irc.org</code>.
+      </p>
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .intro-lead {
+    margin: 0 0 1.75rem;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+
+  .channels-grid {
+    gap: 1.25rem;
+  }
+
+  .channel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .channel-card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .channel-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .channel-card code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
+
+  .channel-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+</style>

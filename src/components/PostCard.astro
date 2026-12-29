@@ -1,0 +1,40 @@
+---
+import { formatDate, formatDateShort, getExcerpt, getPostUrl, type NewsPost } from '../utils/news';
+import { getAuthor } from '../data/site';
+
+interface Props {
+  post: NewsPost;
+}
+
+const { post } = Astro.props;
+const url = getPostUrl(post);
+const author = getAuthor(post.data.author);
+const excerpt = getExcerpt(post);
+---
+
+<article class="card card--interactive post-card">
+  <div class="post-card__meta">
+    <time datetime={formatDateShort(post.data.date)}>{formatDate(post.data.date)}</time>
+    <span aria-hidden="true">&middot;</span>
+    <span>By {author.name}</span>
+  </div>
+
+  <h3 class="post-card__title">
+    <a href={url}>{post.data.title}</a>
+  </h3>
+
+  <p class="post-card__excerpt">{excerpt}</p>
+
+  <div class="post-card__footer">
+    {post.data.tags.length > 0 ? (
+      <div class="tags-list">
+        {post.data.tags.map((tag) => (
+          <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
+        ))}
+      </div>
+    ) : (
+      <span />
+    )}
+    <a class="post-card__readmore" href={url}>Read post &rarr;</a>
+  </div>
+</article>

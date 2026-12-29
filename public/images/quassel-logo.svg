@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.0"
+   width="540"
+   height="127"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.92.3 (unknown)"
+   sodipodi:docname="quassel-logo.svgz"
+   inkscape:output_extension="org.inkscape.output.svgz.inkscape"
+   inkscape:export-filename="quassel-logo.png"
+   inkscape:export-xdpi="107.65425"
+   inkscape:export-ydpi="107.65425">
+  <metadata
+     id="metadata4452">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     inkscape:window-height="1056"
+     inkscape:window-width="1920"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     guidetolerance="10.0"
+     gridtolerance="10.0"
+     objecttolerance="10.0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base"
+     showgrid="false"
+     inkscape:zoom="2.6592593"
+     inkscape:cx="270"
+     inkscape:cy="63.5"
+     inkscape:window-x="0"
+     inkscape:window-y="24"
+     inkscape:current-layer="layer1"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:snap-bbox="false"
+     inkscape:snap-bbox-midpoints="false"
+     inkscape:window-maximized="1"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:snap-global="true">
+    <sodipodi:guide
+       position="169.67901,106.96296"
+       orientation="0,1"
+       id="guide2928"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="169.77475,54.458436"
+       orientation="0,1"
+       id="guide3787"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="168.62275,103.85044"
+       orientation="0,1"
+       id="guide3789"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="171.25926,57.580247"
+       orientation="0,1"
+       id="guide3791"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="169.19875,80.450436"
+       orientation="0,1"
+       id="guide3793"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs4">
+    <linearGradient
+       gradientTransform="matrix(0.59259259,0,0,0.59259259,95.5,416.86218)"
+       id="gradientBackground"
+       x2="5"
+       gradientUnits="userSpaceOnUse"
+       y2="103">
+      <stop
+         id="gradientBackgroundStart"
+         stop-color="#2883f2"
+         offset="0" />
+      <stop
+         id="gradientBackgroundEnd"
+         stop-color="#0c56b2"
+         offset="1" />
+    </linearGradient>
+    <linearGradient
+       gradientTransform="matrix(0.59259259,0,0,0.59259259,95.5,416.86218)"
+       id="gradientLongShadow"
+       y2="5"
+       gradientUnits="userSpaceOnUse"
+       y1="5"
+       x2="103"
+       x1="5">
+      <stop
+         stop-color="#1a237e"
+         stop-opacity=".25"
+         offset="0"
+         id="stop5" />
+      <stop
+         stop-opacity="0"
+         offset="1"
+         id="stop7" />
+    </linearGradient>
+    <radialGradient
+       gradientTransform="matrix(0.59259259,0,0,0.59259259,95.5,416.86218)"
+       id="gradientFinish"
+       gradientUnits="userSpaceOnUse"
+       cy="0"
+       cx="0"
+       r="108">
+      <stop
+         stop-color="#fff"
+         stop-opacity=".1"
+         offset="0"
+         id="stop10" />
+      <stop
+         stop-color="#fff"
+         stop-opacity="0"
+         offset="1"
+         id="stop12-3" />
+    </radialGradient>
+    <filter
+       style="color-interpolation-filters:sRGB;"
+       inkscape:label="Drop Shadow"
+       id="filter3938">
+      <feFlood
+         flood-opacity="0.2"
+         flood-color="rgb(28,28,28)"
+         result="flood"
+         id="feFlood3928" />
+      <feComposite
+         in="flood"
+         in2="SourceGraphic"
+         operator="in"
+         result="composite1"
+         id="feComposite3930" />
+      <feGaussianBlur
+         in="composite1"
+         stdDeviation="4.2"
+         result="blur"
+         id="feGaussianBlur3932" />
+      <feOffset
+         dx="2.1"
+         dy="2.1"
+         result="offset"
+         id="feOffset3934" />
+      <feComposite
+         in="SourceGraphic"
+         in2="offset"
+         operator="over"
+         result="composite2"
+         id="feComposite3936" />
+    </filter>
+    <filter
+       style="color-interpolation-filters:sRGB;"
+       inkscape:label="Drop Shadow"
+       id="filter3950">
+      <feFlood
+         flood-opacity="0.2"
+         flood-color="rgb(28,28,28)"
+         result="flood"
+         id="feFlood3940" />
+      <feComposite
+         in="flood"
+         in2="SourceGraphic"
+         operator="in"
+         result="composite1"
+         id="feComposite3942" />
+      <feGaussianBlur
+         in="composite1"
+         stdDeviation="2.1"
+         result="blur"
+         id="feGaussianBlur3944" />
+      <feOffset
+         dx="1.1"
+         dy="1.1"
+         result="offset"
+         id="feOffset3946" />
+      <feComposite
+         in="SourceGraphic"
+         in2="offset"
+         operator="over"
+         result="composite2"
+         id="feComposite3948" />
+    </filter>
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-2.5972485,-258.33612)">
+    <text
+       x="143.5"
+       y="329.50967"
+       id="text14351"
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:0%;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L';fill:#0057ae;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;filter:url(#filter3938)"><tspan
+         x="143.5"
+         y="329.50967"
+         id="tspan14353"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:72px;font-family:'URW Palladio L';-inkscape-font-specification:'URW Palladio L';fill:#0057ae;fill-opacity:1;">Quassel IRC</tspan></text>
+    <text
+       x="146"
+       y="351.71814"
+       id="text23193"
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:26px;line-height:0%;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L';fill:#0057ae;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"><tspan
+         x="146"
+         y="351.71814"
+         id="tspan23195" /></text>
+    <text
+       x="155"
+       y="352.71814"
+       id="text23197"
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:26px;line-height:0%;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L';fill:#0057ae;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"><tspan
+         x="155"
+         y="352.71814"
+         id="tspan23199" /></text>
+    <text
+       x="152.5"
+       y="375.90286"
+       id="text23201"
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:26px;line-height:0%;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L';fill:#03295a;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"><tspan
+         x="152.5"
+         y="375.90286"
+         id="tspan23203"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:28px;font-family:'URW Palladio L';-inkscape-font-specification:'URW Palladio L';fill:#03295a;fill-opacity:1">Chat comfortably. Everywhere.</tspan></text>
+    <g
+       id="g2926"
+       transform="matrix(1.9728954,0,0,1.9728954,-186.70247,-566.05842)"
+       style="filter:url(#filter3950)">
+      <path
+         id="path20"
+         d="m 98.462963,419.82515 h 58.074077 v 44.14814 H 143.5 v 13.92593 l -16,-13.92593 H 98.462963 Z"
+         style="fill:url(#gradientBackground);stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path22"
+         d="m 98.462963,419.82515 h 58.074077 v 0.59259 H 98.462963 Z"
+         style="fill:#ffffff;fill-opacity:0.2;stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path24"
+         d="M 98.462963,463.3807 H 127.5 l 16,13.92593 V 463.3807 h 13.03704 v 0.59259 H 143.5 v 13.92593 l -16,-13.92593 H 98.462963 Z"
+         style="fill:#212121;fill-opacity:0.2;stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path26"
+         d="m 116.18741,453.06366 a 16,16 0 0 1 22.62518,-22.62518 l 17.72445,17.72444 v 15.81037 H 143.5 v 13.92593 l -16,-13.92593 h -0.40296"
+         style="fill:url(#gradientLongShadow);stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path28"
+         d="m 27,42 a 27,27 0 1 0 54,0 h -7 a 20,20 0 0 1 -40,0 20,20 0 0 1 40,0 h 7 a 27,27 0 1 0 -54,0 m 30.34,8.84 a 5.5,5.5 0 1 0 11,0 5.5,5.5 0 1 0 -11,0"
+         style="fill:#000000;fill-opacity:0.25;"
+         transform="matrix(0.59259259,0,0,0.59259259,95.5,416.86218)"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path30"
+         d="m 111.5,441.75107 a 16,16 0 1 0 32,0 h -4.14815 a 11.851852,11.851852 0 0 1 -23.7037,0 11.851852,11.851852 0 0 1 23.7037,0 H 143.5 a 16,16 0 1 0 -32,0 m 17.97926,5.23852 a 3.25926,3.25926 0 1 0 6.51852,0 3.25926,3.25926 0 1 0 -6.51852,0"
+         style="fill:#ffffff;stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path32"
+         d="m 115.64815,441.45478 v 0.29629 a 11.851852,11.851852 0 0 1 23.7037,0 v -0.29629 a 11.851852,11.851852 0 1 0 -23.7037,0 H 111.5 v 0.29629 a 16,16 0 1 0 32,0 v -0.29629 a 16,16 0 0 1 -32,0 m 17.97926,5.23851 v 0.2963 a 3.25926,3.25926 0 1 0 6.51852,0 v -0.2963 a 3.25926,3.25926 0 0 1 -6.51852,0"
+         style="fill:#e5e5e5;stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path34"
+         d="m 98.462963,419.82515 h 58.074077 v 44.14814 H 143.5 v 13.92593 l -16,-13.92593 H 98.462963 Z"
+         style="fill:url(#gradientFinish);stroke-width:0.5925926;"
+         inkscape:connector-curvature="0" />
+    </g>
+  </g>
+</svg>

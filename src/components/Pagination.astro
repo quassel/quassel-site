@@ -1,0 +1,106 @@
+---
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  prevUrl?: string;
+  nextUrl?: string;
+  baseUrl?: string;
+}
+
+const { currentPage, lastPage, prevUrl, nextUrl, baseUrl = '/news' } = Astro.props;
+
+function pageHref(num: number): string {
+  return num === 1 ? `${baseUrl}/` : `${baseUrl}/${num}/`;
+}
+
+// Build compact page number list with ellipses
+const pages: (number | 'ellipsis')[] = [];
+for (let i = 1; i <= lastPage; i++) {
+  if (i === 1 || i === lastPage || Math.abs(i - currentPage) <= 1) {
+    pages.push(i);
+  } else if (pages[pages.length - 1] !== 'ellipsis') {
+    pages.push('ellipsis');
+  }
+}
+---
+
+{lastPage > 1 && (
+  <nav class="pagination" aria-label="Pagination">
+    {prevUrl ? (
+      <a class="btn btn--secondary btn--sm" href={prevUrl} rel="prev">&larr; Newer</a>
+    ) : (
+      <span class="btn btn--secondary btn--sm is-disabled" aria-disabled="true">&larr; Newer</span>
+    )}
+
+    <div class="pagination__pages">
+      {pages.map((p) =>
+        p === 'ellipsis' ? (
+          <span class="pagination__ellipsis" aria-hidden="true">&hellip;</span>
+        ) : p === currentPage ? (
+          <span class="pagination__num pagination__num--current" aria-current="page">{p}</span>
+        ) : (
+          <a class="pagination__num" href={pageHref(p)}>{p}</a>
+        )
+      )}
+    </div>
+
+    {nextUrl ? (
+      <a class="btn btn--secondary btn--sm" href={nextUrl} rel="next">Older &rarr;</a>
+    ) : (
+      <span class="btn btn--secondary btn--sm is-disabled" aria-disabled="true">Older &rarr;</span>
+    )}
+  </nav>
+)}
+
+<style>
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .pagination__pages {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .pagination__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none !important;
+  }
+
+  .pagination__num:hover {
+    background: var(--bg-subtle);
+    color: var(--text);
+  }
+
+  .pagination__num--current {
+    background: var(--q-blue);
+    color: #ffffff;
+  }
+
+  .pagination__ellipsis {
+    padding: 0 0.25rem;
+    color: var(--text-muted);
+  }
+
+  .is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+</style>

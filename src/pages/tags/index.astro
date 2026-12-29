@@ -1,0 +1,61 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getSortedPosts } from '../../utils/news';
+
+const posts = await getSortedPosts();
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+
+const tags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<PageLayout
+  title="Posts by Tag"
+  subtitle="Browse Quassel IRC news and release announcements by topic."
+  prose={true}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'News', href: '/news/' },
+    { label: 'Tags' },
+  ]}
+>
+  <div class="grid grid--2">
+    {tags.map(([tag, count]) => (
+      <a class="card card--interactive tag-card" href={`/tags/${encodeURIComponent(tag)}/`}>
+        <span class="tag-card__name">#{tag}</span>
+        <span class="tag-card__count">
+          {count} {count === 1 ? 'post' : 'posts'} &rarr;
+        </span>
+      </a>
+    ))}
+  </div>
+</PageLayout>
+
+<style>
+  .tag-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none !important;
+  }
+
+  .tag-card__name {
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--text);
+  }
+
+  .tag-card:hover .tag-card__name {
+    color: var(--link);
+  }
+
+  .tag-card__count {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>

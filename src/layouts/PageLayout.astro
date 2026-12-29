@@ -1,0 +1,63 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Breadcrumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  description?: string;
+  breadcrumbs?: Breadcrumb[];
+  prose?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+}
+
+const {
+  title,
+  subtitle,
+  description,
+  breadcrumbs = [{ label: 'Home', href: '/' }, { label: title }],
+  prose = false,
+  ogType = 'website',
+  publishedTime,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description ?? subtitle}
+  ogType={ogType}
+  publishedTime={publishedTime}
+>
+  <header class="page-banner">
+    <div class:list={['container', prose && 'container--prose']}>
+      {breadcrumbs.length > 0 && (
+        <nav class="page-banner__breadcrumbs" aria-label="Breadcrumb">
+          {breadcrumbs.map((crumb, idx) => (
+            <>
+              {idx > 0 && <span aria-hidden="true">/</span>}
+              {crumb.href ? (
+                <a href={crumb.href}>{crumb.label}</a>
+              ) : (
+                <span aria-current="page">{crumb.label}</span>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
+      <h1 class="page-banner__title">{title}</h1>
+      {subtitle && <p class="page-banner__subtitle">{subtitle}</p>}
+      <slot name="banner-extra" />
+    </div>
+  </header>
+
+  <section class="section">
+    <div class:list={['container', prose && 'container--prose']}>
+      <slot />
+    </div>
+  </section>
+</BaseLayout>

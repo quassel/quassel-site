@@ -1,0 +1,71 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const entry = await getEntry('pages', 'about');
+if (!entry) throw new Error('Missing src/content/pages/about.md');
+const { Content } = await render(entry);
+---
+
+<PageLayout
+  title={entry.data.title}
+  subtitle={entry.data.subtitle}
+  prose={true}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+>
+  <article class="card prose-card">
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <div class="subpages-grid">
+    <a class="card card--interactive subpage-card" href="/features/">
+      <h3>Features &rarr;</h3>
+      <p>Explore Quassel&rsquo;s distributed architecture, IRCv3 support, theming, and core capabilities.</p>
+    </a>
+    <a class="card card--interactive subpage-card" href="/screenshots/">
+      <h3>Screenshots &rarr;</h3>
+      <p>See Quassel running across desktop platforms and custom themes.</p>
+    </a>
+    <a class="card card--interactive subpage-card" href="/downloads/">
+      <h3>Downloads &rarr;</h3>
+      <p>Get the latest release for Linux, Windows, macOS, or source code.</p>
+    </a>
+  </div>
+</PageLayout>
+
+<style>
+  .prose-card {
+    padding: 2rem;
+  }
+
+  .subpages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .subpage-card {
+    text-decoration: none !important;
+  }
+
+  .subpage-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    color: var(--link);
+  }
+
+  .subpage-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .prose-card {
+      padding: 1.25rem;
+    }
+  }
+</style>

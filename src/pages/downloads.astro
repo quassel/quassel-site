@@ -1,0 +1,548 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { getLatestRelease } from '../data/releases';
+import { SITE } from '../data/site';
+import { findStableReleasePost, getPostUrl, getSortedPosts } from '../utils/news';
+
+const [latestRelease, allPosts] = await Promise.all([getLatestRelease(), getSortedPosts()]);
+const releasePost = findStableReleasePost(allPosts, latestRelease.version);
+const announcementUrl = releasePost ? getPostUrl(releasePost) : latestRelease.githubReleaseUrl;
+---
+
+<PageLayout
+  title="Downloads"
+  subtitle={`Get Quassel IRC ${latestRelease.version} for Linux, Windows, macOS, or build from source.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Downloads' }]}
+>
+  <!-- Release Header Bar -->
+  <div class="card release-banner">
+    <div>
+      <span class="release-tag">Latest Stable Release</span>
+      <h2 class="release-banner__title">Quassel IRC {latestRelease.version}</h2>
+      <p class="release-banner__meta">
+        Released on {latestRelease.date} &middot; Official binaries &amp; SHA-256 checksums hosted
+        on GitHub Releases
+      </p>
+    </div>
+    <div class="release-banner__links">
+      <a class="btn btn--secondary btn--sm" href={announcementUrl}>
+        Release Announcement
+      </a>
+      <a
+        class="btn btn--secondary btn--sm"
+        href={latestRelease.changelogUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ChangeLog
+      </a>
+      <a
+        class="btn btn--primary btn--sm"
+        href={latestRelease.githubReleaseUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub Release &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Platform Download Cards -->
+  <div class="grid grid--2 downloads-grid">
+    <!-- Windows -->
+    <section class="card dl-card" id="windows">
+      <div class="dl-card__header">
+        <h3>Windows (64-bit)</h3>
+        <span class="dl-card__badge">x86_64</span>
+      </div>
+      <p class="dl-card__intro">
+        Precompiled 64-bit builds including Core, Client, and standalone Monolithic Client.
+      </p>
+      <div class="asset-list">
+        {latestRelease.assets.windows.map((asset) => (
+          <div class="asset-row">
+            <div class="asset-row__info">
+              <div class="asset-row__title">{asset.label}</div>
+              <div class="asset-row__desc">{asset.description}</div>
+              <div class="asset-row__meta">
+                <code>{asset.filename}</code> &middot; {asset.size}
+                {asset.sha256Url && (
+                  <>
+                    {' '}&middot;{' '}
+                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
+                  </>
+                )}
+              </div>
+            </div>
+            <a
+              class:list={['btn', asset.primary ? 'btn--primary' : 'btn--secondary', 'btn--sm']}
+              href={asset.url}
+            >
+              Download
+            </a>
+          </div>
+        ))}
+      </div>
+      <div class="callout callout--success dl-note">
+        <div class="callout__title">Windows Code Signing</div>
+        <p>
+          Free code signing on Windows is provided by{' '}
+          <a href="https://signpath.io/" target="_blank" rel="noopener noreferrer">SignPath.io</a>,
+          certificate by{' '}
+          <a href="https://signpath.org/" target="_blank" rel="noopener noreferrer">
+            SignPath Foundation
+          </a>
+          . See our{' '}
+          <a href={SITE.codeSigningPolicyUrl} target="_blank" rel="noopener noreferrer">
+            Code Signing Policy
+          </a>{' '}
+          for verification instructions.
+        </p>
+      </div>
+    </section>
+
+    <!-- macOS -->
+    <section class="card dl-card" id="macos">
+      <div class="dl-card__header">
+        <h3>macOS</h3>
+        <span class="dl-card__badge">DMG</span>
+      </div>
+      <p class="dl-card__intro">
+        Choose the all-in-one Monolithic Client, or separate Client and Core packages.
+      </p>
+      <div class="asset-list">
+        {latestRelease.assets.macos.map((asset) => (
+          <div class="asset-row">
+            <div class="asset-row__info">
+              <div class="asset-row__title">{asset.label}</div>
+              <div class="asset-row__desc">{asset.description}</div>
+              <div class="asset-row__meta">
+                <code>{asset.filename}</code> &middot; {asset.size}
+                {asset.sha256Url && (
+                  <>
+                    {' '}&middot;{' '}
+                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
+                  </>
+                )}
+              </div>
+            </div>
+            <a
+              class:list={['btn', asset.primary ? 'btn--primary' : 'btn--secondary', 'btn--sm']}
+              href={asset.url}
+            >
+              Download
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Linux -->
+    <section class="card dl-card" id="linux">
+      <div class="dl-card__header">
+        <h3>Linux Distribution Packages</h3>
+        <span class="dl-card__badge">Native</span>
+      </div>
+      <div class="prose dl-prose">
+        <p>
+          Quassel is packaged natively in most major Linux distributions, including:
+        </p>
+        <ul>
+          <li>
+            <strong>Debian &amp; Ubuntu:</strong> Official packages available (thanks to ScottK,
+            mamarley, Riddell, apachelogger, deepdiver, and debfx). Michael Marley also provides an{' '}
+            <a
+              href={latestRelease.nightlies.ubuntuStablePpa}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ubuntu PPA
+            </a>{' '}
+            with the latest Quassel release.
+          </li>
+          <li>
+            <strong>Gentoo:</strong> <code>emerge net-irc/quassel</code> (thanks to Flameeyes,
+            johu, jokey, billie, bonsaikitten, and scarabeus).
+          </li>
+          <li>
+            <strong>Arch Linux, Fedora, openSUSE, Exherbo &amp; others:</strong> Available directly
+            through your distribution&rsquo;s package manager (kudos to vegai and all distro
+            maintainers).
+          </li>
+        </ul>
+        <p>
+          If you would like to maintain packages for your distribution, please{' '}
+          <a href="/get-involved/">get in touch with us</a>!
+        </p>
+      </div>
+    </section>
+
+    <!-- Source & Mobile -->
+    <section class="card dl-card" id="source">
+      <div class="dl-card__header">
+        <h3>Source Code &amp; Mobile Clients</h3>
+        <span class="dl-card__badge">All Platforms</span>
+      </div>
+      <p class="dl-card__intro">
+        Our source tarball contains the complete source code for building Quassel on any Qt-supported
+        platform.
+      </p>
+      <div class="asset-list">
+        {latestRelease.assets.source.map((asset) => (
+          <div class="asset-row">
+            <div class="asset-row__info">
+              <div class="asset-row__title">{asset.label}</div>
+              <div class="asset-row__desc">{asset.description}</div>
+              <div class="asset-row__meta">
+                <code>{asset.filename}</code> &middot; {asset.size}
+                {asset.sha256Url && (
+                  <>
+                    {' '}&middot;{' '}
+                    <a href={asset.sha256Url} target="_blank" rel="noopener noreferrer">SHA-256</a>
+                  </>
+                )}
+              </div>
+            </div>
+            <a class="btn btn--primary btn--sm" href={asset.url}>Download</a>
+          </div>
+        ))}
+      </div>
+
+      <hr class="dl-divider" />
+
+      <h4 class="dl-subhead">Third-Party Mobile Clients</h4>
+      <p class="dl-card__intro">
+        Connect to your Quassel Core on the go with community-maintained mobile apps:
+      </p>
+      <div class="mobile-links">
+        <a
+          class="btn btn--secondary btn--sm"
+          href="https://quasseldroid.info/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Quasseldroid (Android)
+        </a>
+        <a
+          class="btn btn--secondary btn--sm"
+          href="https://apps.apple.com/app/iquassel/id566844252"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          iQuassel (iOS)
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Compatibility & Upgrade Notes -->
+  <div class="callout callout--warn" id="upgrade-notes">
+    <div class="callout__title">Compatibility &amp; Upgrade Notes</div>
+    <ul>
+      <li>
+        <strong>Core / Client compatibility:</strong> {latestRelease.minorSeries} clients are compatible with cores
+        starting from 0.5.x and vice versa. Note, however, that newer features require an updated
+        core, and mixing old and new versions may print harmless warnings to the console.
+      </li>
+      <li>
+        <strong>Back up before upgrading minor releases:</strong> The database schema and config
+        file format usually change between minor releases (e.g. 0.13.1 &rarr; 0.14.0). Schema
+        migrations can take a while and temporarily require extra disk space.{' '}
+        <strong>Downgrades to a previous minor release are not supported</strong>, so please back up
+        your database and configuration before starting an upgraded core or client for the first
+        time. Patch releases within the same minor series (e.g. 0.14.0 &rarr; 0.14.1) keep schema
+        and config compatibility.
+      </li>
+      <li>
+        <strong>Platform build notes:</strong> Precompiled macOS and Windows binaries are 64-bit
+        only and do not bundle the PostgreSQL storage backend. The pseudo-static Linux core has been
+        discontinued; modern Linux distributions provide modular Qt packages so Quassel Core runs
+        cleanly on headless machines.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Development Snapshots, Git, and Historic Releases -->
+  <div class="grid grid--2 extra-grid">
+    <section class="card prose" id="snapshots">
+      <h3>Development Snapshots &amp; Nightly Builds</h3>
+      <p>
+        Untested, automated development builds from <code>master</code> are available via GitHub
+        Actions:
+      </p>
+      <ul>
+        <li>
+          <strong>Windows &amp; macOS automated builds:</strong>{' '}
+          <a
+            href={latestRelease.nightlies.windowsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Windows.zip
+          </a>{' '}
+          &middot;{' '}
+          <a
+            href={latestRelease.nightlies.macosUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            macOS.zip
+          </a>{' '}
+          (via{' '}
+          <a
+            href={latestRelease.nightlies.nightlyIndexUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            nightly.link
+          </a>
+          , or pick any workflow run directly from{' '}
+          <a
+            href={latestRelease.nightlies.actionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Actions
+          </a>
+          )
+        </li>
+        <li>
+          <strong>Ubuntu Git PPA:</strong>{' '}
+          <a
+            href={latestRelease.nightlies.ubuntuGitPpa}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Michael Marley&rsquo;s quassel-git PPA
+          </a>
+        </li>
+        <li>
+          <strong>Community builds:</strong>{' '}
+          <a
+            href={latestRelease.nightlies.unofficialWikiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Unofficial builds on the Wiki
+          </a>
+        </li>
+      </ul>
+      <p class="muted-note">
+        <strong>Disclaimer:</strong> Development snapshots and <code>master</code> builds are not
+        intended for production use. They are unsigned, may contain experimental changes, and can
+        upgrade config files or database schemas without prior notice (no downgrade possible).
+      </p>
+    </section>
+
+    <section class="card prose" id="older-releases">
+      <h3>Git Source &amp; Historic Releases</h3>
+      <p>
+        Our main Git repository is hosted on{' '}
+        <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>. We try to keep
+        the <code>master</code> branch compiling and usable, and contributions are welcome via pull
+        requests. You can always stop by{' '}
+        <a href={SITE.webchatUrl} target="_blank" rel="noopener noreferrer">
+          #quassel on Libera Chat
+        </a>{' '}
+        to ask about the current state of development.
+      </p>
+      <p>
+        <strong>Looking for an older release?</strong>
+      </p>
+      <ul>
+        <li>
+          <a
+            href={latestRelease.allGithubReleasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Releases archive
+          </a>{' '}
+          &mdash; Official release downloads and checksums for recent versions (0.12.5 and newer).
+        </li>
+        <li>
+          <a href={latestRelease.historicPubUrl} target="_blank" rel="noopener noreferrer">
+            Historic <code>/pub/</code> release archive
+          </a>{' '}
+          &mdash; Legacy tarballs and binaries for older Quassel versions not available on GitHub
+          Releases.
+        </li>
+      </ul>
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .release-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, var(--q-blue-tint) 0%, var(--bg-elevated) 65%);
+    border-color: var(--q-blue-border);
+  }
+
+  .release-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--link);
+    margin-bottom: 0.25rem;
+  }
+
+  .release-banner__title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 850;
+  }
+
+  .release-banner__meta {
+    margin: 0.25rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .release-banner__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .downloads-grid {
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .dl-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dl-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .dl-card__header h3 {
+    margin: 0;
+    font-size: 1.22rem;
+    font-weight: 800;
+  }
+
+  .dl-card__badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .dl-card__intro {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+
+  .asset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .asset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+
+  .asset-row__info {
+    min-width: 0;
+  }
+
+  .asset-row__title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .asset-row__desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  .asset-row__meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    word-break: break-word;
+  }
+
+  .asset-row__meta code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .dl-note {
+    margin: 1rem 0 0;
+    font-size: 0.88rem;
+  }
+
+  .dl-prose {
+    font-size: 0.95rem;
+  }
+
+  .dl-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0 1rem;
+  }
+
+  .dl-subhead {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 750;
+  }
+
+  .mobile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .extra-grid {
+    margin-top: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .extra-grid h3 {
+    margin-top: 0;
+  }
+
+  .muted-note {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 520px) {
+    .asset-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

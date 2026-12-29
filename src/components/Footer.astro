@@ -1,0 +1,178 @@
+---
+import { SITE } from '../data/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-brand__link" href="/">
+          <img src="/images/quassel-icon.svg" alt="" width="32" height="32" />
+          <span>{SITE.title}</span>
+        </a>
+        <p class="footer-brand__desc">
+          Modern, cross-platform, distributed IRC client based on Qt. Free and open-source software
+          licensed under the GPL.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="/about/">About Quassel</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/screenshots/">Screenshots</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+          <li><a href="/news/">News &amp; Releases</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Community</h3>
+        <ul>
+          <li><a href="/get-involved/">Get Involved</a></li>
+          <li>
+            <a href={SITE.webchatUrl} target="_blank" rel="noopener noreferrer">
+              #quassel on Libera Chat
+            </a>
+          </li>
+          <li>
+            <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </li>
+          <li>
+            <a href={SITE.bugTrackerUrl} target="_blank" rel="noopener noreferrer">
+              Bug Tracker (Redmine)
+            </a>
+          </li>
+          <li>
+            <a href={SITE.wikiUrl} target="_blank" rel="noopener noreferrer">Docs &amp; Wiki</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Resources &amp; Legal</h3>
+        <ul>
+          <li><a href="/archive/">Posts by Year</a></li>
+          <li><a href="/tags/">Posts by Tag</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/impressum/">Impressum</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; {SITE.copyrightStartYear}&ndash;{currentYear}{' '}
+        <a href="/about/">The Quassel IRC Team</a>. Source on{' '}
+        <a href={SITE.siteRepoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+      <p class="footer-legal-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/impressum/">Impressum</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+    padding: 3rem 0 1.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, minmax(140px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none !important;
+  }
+
+  .footer-brand__desc {
+    margin: 0.75rem 0 0;
+    max-width: 34ch;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .footer-col h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-col a {
+    color: var(--text-muted);
+  }
+
+  .footer-col a:hover {
+    color: var(--link);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1.25rem;
+    font-size: 0.84rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 820px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

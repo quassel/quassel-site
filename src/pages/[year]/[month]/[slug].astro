@@ -1,0 +1,215 @@
+---
+import { render } from 'astro:content';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import { getAuthor } from '../../../data/site';
+import {
+  formatDate,
+  formatDateShort,
+  getExcerpt,
+  getPostSlug,
+  getPostUrl,
+  getSortedPosts,
+  type NewsPost,
+} from '../../../utils/news';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post, index) => {
+    const year = String(post.data.date.getUTCFullYear());
+    const month = String(post.data.date.getUTCMonth() + 1).padStart(2, '0');
+    const slug = getPostSlug(post);
+    const newerPost = index > 0 ? posts[index - 1] : null;
+    const olderPost = index < posts.length - 1 ? posts[index + 1] : null;
+    return {
+      params: { year, month, slug },
+      props: { post, newerPost, olderPost },
+    };
+  });
+}
+
+interface Props {
+  post: NewsPost;
+  newerPost: NewsPost | null;
+  olderPost: NewsPost | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content } = await render(post);
+const author = getAuthor(post.data.author);
+const description = getExcerpt(post, 160);
+---
+
+<PageLayout
+  title={post.data.title}
+  description={description}
+  prose={true}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'News', href: '/news/' },
+    { label: String(post.data.date.getUTCFullYear()), href: `/archive/#year-${post.data.date.getUTCFullYear()}` },
+    { label: post.data.title },
+  ]}
+>
+  <div slot="banner-extra" class="post-banner-meta">
+    <time datetime={formatDateShort(post.data.date)}>{formatDate(post.data.date)}</time>
+    <span aria-hidden="true">&middot;</span>
+    <span>By {author.name}</span>
+  </div>
+
+  <article class="card post-article">
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-footer">
+      {post.data.tags.length > 0 && (
+        <div class="post-footer__tags">
+          <span class="post-footer__label">Tags:</span>
+          <div class="tags-list">
+            {post.data.tags.map((tag) => (
+              <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="author-box">
+        <img src="/images/quassel-icon.svg" alt="" width="40" height="40" />
+        <div>
+          <div class="author-box__name">{author.name}</div>
+          <div class="author-box__role">{author.role} &mdash; Quassel IRC Project</div>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  <nav class="post-nav" aria-label="Adjacent news posts">
+    {newerPost ? (
+      <a class="card card--interactive post-nav__item" href={getPostUrl(newerPost)}>
+        <span class="post-nav__dir">&larr; Newer post</span>
+        <span class="post-nav__title">{newerPost.data.title}</span>
+      </a>
+    ) : (
+      <div />
+    )}
+    {olderPost ? (
+      <a class="card card--interactive post-nav__item post-nav__item--right" href={getPostUrl(olderPost)}>
+        <span class="post-nav__dir">Older post &rarr;</span>
+        <span class="post-nav__title">{olderPost.data.title}</span>
+      </a>
+    ) : (
+      <div />
+    )}
+  </nav>
+</PageLayout>
+
+<style>
+  .post-banner-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .post-article {
+    padding: 2rem;
+  }
+
+  .post-footer {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .post-footer__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .post-footer__label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .author-box {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+
+  .author-box__name {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .author-box__role {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .post-nav__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    text-decoration: none !important;
+  }
+
+  .post-nav__item--right {
+    text-align: right;
+  }
+
+  .post-nav__dir {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .post-nav__title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .post-nav__item:hover .post-nav__title {
+    color: var(--link);
+  }
+
+  @media (max-width: 640px) {
+    .post-article {
+      padding: 1.25rem;
+    }
+
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .post-nav__item--right {
+      text-align: left;
+    }
+  }
+</style>

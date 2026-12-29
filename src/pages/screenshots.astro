@@ -1,0 +1,215 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import PageLayout from '../layouts/PageLayout.astro';
+import { SCREENSHOTS } from '../data/screenshots';
+import { SITE } from '../data/site';
+
+// Only display screenshots whose image files actually exist in public/
+const availableScreenshots = SCREENSHOTS.filter((item) => {
+  const diskPath = path.join(process.cwd(), 'public', item.src.replace(/^\//, ''));
+  return fs.existsSync(diskPath) && fs.statSync(diskPath).size > 1000;
+});
+---
+
+<PageLayout
+  title="Screenshots"
+  subtitle="Quassel IRC across Linux, Windows, and macOS."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Screenshots' },
+  ]}
+>
+  <div class="callout callout--info">
+    <p>
+      Many of these screenshots were migrated from the classic Quassel gallery. Have a great
+      screenshot of modern Quassel on Linux, Windows, or macOS (light or dark theme)? Feel free to
+      submit one via a pull request to{' '}
+      <a href={SITE.siteRepoUrl} target="_blank" rel="noopener noreferrer">
+        quassel/quassel-site
+      </a>
+      !
+    </p>
+  </div>
+
+  {availableScreenshots.length > 0 ? (
+    <div class="grid grid--2 gallery-grid">
+      {availableScreenshots.map((shot) => (
+        <figure class="card card--interactive shot-card">
+          <a
+            href={shot.src}
+            class="shot-card__media"
+            data-lightbox-trigger
+            data-title={shot.title}
+            data-desc={shot.description}
+          >
+            <img src={shot.src} alt={shot.title} loading="lazy" />
+          </a>
+          <figcaption class="shot-card__caption">
+            <div class="shot-card__head">
+              <h3>{shot.title}</h3>
+              <span class="tag">{shot.platform}</span>
+            </div>
+            <p>{shot.description}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  ) : (
+    <div class="card">
+      <p>
+        Screenshots are currently being migrated. Check back soon or submit fresh screenshots via{' '}
+        <a href={SITE.siteRepoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+    </div>
+  )}
+
+  <dialog id="lightbox" class="lightbox" aria-label="Screenshot preview">
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <div>
+          <strong id="lightbox-title"></strong>
+          <p id="lightbox-desc"></p>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" id="lightbox-close">
+          Close
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script is:inline>
+    (function () {
+      var dialog = document.getElementById('lightbox');
+      var img = document.getElementById('lightbox-img');
+      var title = document.getElementById('lightbox-title');
+      var desc = document.getElementById('lightbox-desc');
+      var closeBtn = document.getElementById('lightbox-close');
+      if (!dialog || !dialog.showModal) return;
+
+      document.querySelectorAll('[data-lightbox-trigger]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          img.src = link.getAttribute('href') || '';
+          img.alt = link.getAttribute('data-title') || '';
+          title.textContent = link.getAttribute('data-title') || '';
+          desc.textContent = link.getAttribute('data-desc') || '';
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', function () {
+        dialog.close();
+      });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+</PageLayout>
+
+<style>
+  .gallery-grid {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .shot-card {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shot-card__media {
+    display: block;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .shot-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .shot-card:hover .shot-card__media img {
+    transform: scale(1.02);
+  }
+
+  .shot-card__caption {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .shot-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .shot-card__head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+  }
+
+  .shot-card__caption p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .lightbox {
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    color: var(--text);
+    max-width: min(94vw, 1180px);
+    max-height: 92vh;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .lightbox::backdrop {
+    background: rgba(9, 14, 24, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox__inner {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .lightbox__bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lightbox__bar p {
+    margin: 0.15rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .lightbox img {
+    max-height: 75vh;
+    width: auto;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+</style>
