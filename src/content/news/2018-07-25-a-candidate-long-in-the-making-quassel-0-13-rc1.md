@@ -31,9 +31,9 @@ Too many changes went into this release to be able to list them all (have a look
 -... and much more!
 
 The usual packages are available for download now:
-- [Source tarball](https://quassel-irc.org/pub/quassel-0.13-rc1.tar.bz2)
-- OSX [core](https://quassel-irc.org/pub/QuasselCore_MacOSX-x86_64_0.13-rc1.dmg), [standalone client](https://quassel-irc.org/pub/QuasselClient_MacOSX-x86_64_0.13-rc1.dmg), [monolithic client](https://quassel-irc.org/pub/QuasselCore_MacOSX-x86_64_0.13-rc1.dmg)
-- Windows installer ([32 bit](https://quassel-irc.org/pub/quassel-x86-setup-0.13-rc1.exe), [64 bit](https://quassel-irc.org/pub/quassel-x64-setup-0.13-rc1.exe)) containing core, client and the standalone client
+- [Source tarball](https://pub.quassel-irc.org/quassel-0.13-rc1.tar.bz2)
+- OSX [core](https://pub.quassel-irc.org/QuasselCore_MacOSX-x86_64_0.13-rc1.dmg), [standalone client](https://pub.quassel-irc.org/QuasselClient_MacOSX-x86_64_0.13-rc1.dmg), [monolithic client](https://pub.quassel-irc.org/QuasselCore_MacOSX-x86_64_0.13-rc1.dmg)
+- Windows installer ([32 bit](https://pub.quassel-irc.org/quassel-x86-setup-0.13-rc1.exe), [64 bit](https://pub.quassel-irc.org/quassel-x64-setup-0.13-rc1.exe)) containing core, client and the standalone client
 
 We're discontinuing the pseudo-static core, because creating static binaries that run on most platforms becomes increasingly fragile; bundling things like OpenSSL also introduces security risks, since the bundled version will not be updated with the system. Additionally, our binary packages for OSX and Windows do not support the PostgreSQL database backend for the core due to limitations in our build environments, as well as lack of demand.
 

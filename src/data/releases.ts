@@ -45,7 +45,7 @@ const NIGHTLIES = {
 
 const REPO_BASE = 'https://github.com/quassel/quassel';
 const ALL_GITHUB_RELEASES_URL = `${REPO_BASE}/releases`;
-const HISTORIC_PUB_URL = 'https://quassel-irc.org/pub/';
+const HISTORIC_PUB_URL = 'https://pub.quassel-irc.org/';
 
 // Offline / rate-limit fallback (kept up-to-date as a baseline)
 export const FALLBACK_RELEASE: ReleaseInfo = {

@@ -35,8 +35,8 @@ A few highlights of what changed:
 - **Revamped [Downloads](/downloads/) and [Features](/features/) pages:** Current releases pull
   straight from [GitHub Releases](https://github.com/quassel/quassel/releases) with SHA-256
   checksums and code signing info (only future releases will be signed), while older tarballs remain
-  reachable via our historic `/pub/` archive. And yes, after roughly 18 years, the Features page no
-  longer just says _"Not done yet."_ ;-)
+  reachable via our historic archive at [pub.quassel-irc.org](https://pub.quassel-irc.org/). And
+  yes, after roughly 18 years, the Features page no longer just says _"Not done yet."_ ;-)
 - **Same bug tracker and wiki:** Our [Redmine issue tracker](https://bugs.quassel-irc.org) and
   [Wiki](https://bugs.quassel-irc.org/projects/quassel-irc/wiki) are unaffected and stay linked
   right where you expect them -- for now; I believe the wiki content could be ported over to this
