@@ -3,7 +3,7 @@ export const SITE = {
   tagline: 'Chat comfortably. Everywhere.',
   description:
     'Quassel IRC is a modern, cross-platform, distributed IRC client based on the Qt framework.',
-  url: 'https://quassel-irc.net',
+  url: 'https://quassel-irc.org',
   productionUrl: 'https://quassel-irc.org',
   repoUrl: 'https://github.com/quassel/quassel',
   siteRepoUrl: 'https://github.com/quassel/quassel-site',

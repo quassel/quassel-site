@@ -36,9 +36,8 @@ function servePagefindInDev() {
   };
 }
 
-// Switch site URL (and public/CNAME) to quassel-irc.org when cutting over to production.
 export default defineConfig({
-  site: 'https://quassel-irc.net',
+  site: 'https://quassel-irc.org',
   integrations: [sitemap()],
   vite: {
     plugins: [servePagefindInDev()],
