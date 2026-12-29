@@ -64,6 +64,23 @@ const releaseNotesUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
             Source on GitHub
           </a>
         </div>
+
+        <ul class="hero__pills" aria-label="Project highlights">
+          <li>
+            <a
+              href={`${SITE.repoUrl}/blob/master/COPYING`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GPL-2.0 / GPL-3.0
+            </a>
+          </li>
+          <li>Native Qt / C++</li>
+          <li>Zero Telemetry</li>
+          <li>
+            <a href="/downloads/#windows">Windows Code Signed</a>
+          </li>
+        </ul>
       </div>
 
       <div class="hero__visual">
@@ -282,6 +299,35 @@ const releaseNotesUrl = releasePost ? getPostUrl(releasePost) : latestRelease.gi
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
+  }
+
+  .hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+
+  .hero__pills li {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(240, 249, 255, 0.92);
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 0.22rem 0.68rem;
+  }
+
+  .hero__pills a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hero__pills a:hover {
+    color: #ffffff;
+    text-decoration: underline;
   }
 
   /* Pillars */

@@ -1,10 +1,48 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+
+const pagefindDir = fileURLToPath(new URL('./dist/pagefind', import.meta.url));
+
+// Serve the built Pagefind search index from dist/pagefind during `astro dev`
+function servePagefindInDev() {
+  return {
+    name: 'serve-pagefind-in-dev',
+    configureServer(server) {
+      server.middlewares.use('/pagefind', (req, res, next) => {
+        const cleanUrl = (req.url || '/').split('?')[0].replace(/^\/+/, '');
+        const filePath = path.join(pagefindDir, cleanUrl);
+        if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+          const ext = path.extname(filePath);
+          const mime =
+            ext === '.js'
+              ? 'application/javascript'
+              : ext === '.css'
+                ? 'text/css'
+                : ext === '.wasm'
+                  ? 'application/wasm'
+                  : ext === '.json'
+                    ? 'application/json'
+                    : 'application/octet-stream';
+          res.setHeader('Content-Type', mime);
+          fs.createReadStream(filePath).pipe(res);
+          return;
+        }
+        next();
+      });
+    },
+  };
+}
 
 // Switch site URL (and public/CNAME) to quassel-irc.org when cutting over to production.
 export default defineConfig({
   site: 'https://quassel-irc.net',
   integrations: [sitemap()],
+  vite: {
+    plugins: [servePagefindInDev()],
+  },
   markdown: {
     shikiConfig: {
       themes: {

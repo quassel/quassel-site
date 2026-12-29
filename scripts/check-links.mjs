@@ -54,7 +54,14 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const required of ['index.html', 'downloads/index.html', 'rss.xml', 'feed.xml', 'CNAME']) {
+for (const required of [
+  'index.html',
+  'downloads/index.html',
+  'rss.xml',
+  'feed.xml',
+  'CNAME',
+  'pagefind/pagefind.js',
+]) {
   if (!fs.existsSync(path.join(distDir, required))) {
     broken.push({ page: '(required output)', target: `/${required}` });
   }
