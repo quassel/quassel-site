@@ -1,6 +1,6 @@
 ---
 title: 'A Fresh Coat of Paint - Welcome to the New Quassel Website!'
-date: 2026-12-29
+date: 2026-12-30
 author: 'Sputnick'
 tags:
   - announcement
