@@ -54,5 +54,7 @@ on [GitHub](https://github.com/quassel/quassel-site).
 Next stop: Preparing for the next release, that will ship the long overdue Qt 6 port and a lot of
 smaller fixes!
 
+Oh, and looking at the date: We wish you a very happy New Year, and see you in 2027!
+
 Cheers,\
 ~ Sput
